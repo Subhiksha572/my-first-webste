@@ -127,6 +127,13 @@
       </div>
       <div class="card scroll">
         <h2>🛏️ All Patients</h2>
+       <input
+    id="patient-search"
+    type="text"
+    placeholder="Search by patient name, room or bed number..."
+    oninput="loadPatients()"
+    style="margin-bottom:15px;"
+>
         <table>
           <thead><tr><th>Room</th><th>Bed</th><th>Name</th><th>Age</th><th>Gender</th><th>Notes</th><th></th></tr></thead>
           <tbody id="patient-rows"></tbody>
@@ -235,13 +242,28 @@ function sortedPatients() {
     return (a.room_no + '|' + a.bed_no).localeCompare(b.room_no + '|' + b.bed_no, undefined, { numeric: true });
   });
 }
+
 function loadPatients() {
-  $('patient-rows').innerHTML = sortedPatients().map(function (p) {
-    return '<tr><td>' + esc(p.room_no) + '</td><td>' + esc(p.bed_no) + '</td><td>' + esc(p.name) +
-      '</td><td>' + esc(p.age) + '</td><td>' + esc(p.gender) + '</td><td>' + esc(p.notes) +
+  var searchInput = $('patient-search');
+  var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+  var filteredPatients = sortedPatients().filter(function (p) {
+    return String(p.name).toLowerCase().includes(query) ||
+           String(p.room_no).toLowerCase().includes(query) ||
+           String(p.bed_no).toLowerCase().includes(query);
+  });
+
+  $('patient-rows').innerHTML = filteredPatients.map(function (p) {
+    return '<tr><td>' + esc(p.room_no) +
+      '</td><td>' + esc(p.bed_no) +
+      '</td><td>' + esc(p.name) +
+      '</td><td>' + esc(p.age) +
+      '</td><td>' + esc(p.gender) +
+      '</td><td>' + esc(p.notes) +
       '</td><td><button class="small red" onclick="delPatient(' + p.id + ')">Delete</button></td></tr>';
-  }).join('') || '<tr><td colspan="7">No patients yet</td></tr>';
+  }).join('') || '<tr><td colspan="7">No matching patients found</td></tr>';
 }
+
 function addPatient() {
   var name = $('p-name').value.trim(), room = $('p-room').value.trim(), bed = $('p-bed').value.trim();
   if (!name || !room || !bed) { $('p-err').textContent = 'Name, room number and bed number are required'; return; }
