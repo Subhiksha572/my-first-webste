@@ -44,5 +44,6 @@ This repository contains a simple website project created using HTML.
 ## Purpose
 The purpose of this project is to create and learn the basics of website development.
 
-## Contribution
-Suggestions and improvements to this project are welcome.
+## Contribution- Updated project documentation.
+- Contributed to the GitHub mini project.
+- Contributor: Yashashri (@yashashri-csd21)
