@@ -23,6 +23,7 @@ This project is developed as a Git mini project.
 - Subhiksha
 - Manya
 - Pooja
+- Prarthana
 - Yasashri
 
 ## Project Type
